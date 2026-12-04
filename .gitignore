@@ -1,0 +1,19 @@
+# macOS 系統檔案
+.DS_Store
+
+# 原始資料
+data/raw/
+
+# DuckDB 資料庫及暫存檔
+*.duckdb
+*.duckdb.wal
+.duckdb_tmp/
+
+# Python 虛擬環境
+.venv/
+
+# Jupyter 暫存檔
+.ipynb_checkpoints/
+
+# API Keys
+.env
