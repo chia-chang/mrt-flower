@@ -1,0 +1,28 @@
+version: 2
+
+# Sources：原始資料的「入口登記」。
+# 以前在公司：資料在 AWS，用 yml 寫好 source，dbt 才知道去哪裡讀。
+# 這裡：資料是 repo 根目錄 data/raw/ 的 12 個月 OD 檔（src/download_data.py 下載），概念一樣。
+# 路徑是相對於執行 dbt 的位置，所以要在 dbt/ 資料夾裡跑 dbt。
+# 之後如果資料搬到 S3，只要改 external_location 這一行，下游的 SQL 完全不用動。
+
+sources:
+  - name: mrt_raw
+    description: "臺北捷運每日分時各站 OD 流量統計資料（data.taipei），2025 年 12 個月，一個月一個 CSV。原始檔約 3.6 GB，不放 GitHub。"
+    tables:
+      - name: od_hourly
+        description: "一列 = 某天某小時，從某進站到某出站的人次。大部分是 0，這是正常的。12 月的檔案也包含 2026-01-01 的資料。"
+        config:
+          # dbt-duckdb 的寫法：用 DuckDB 的 read_csv 一次讀 12 個月（* 是萬用字元）
+          external_location: "read_csv('../data/raw/mrt_od_2025_*.csv', header = true, ignore_errors = true)"
+        columns:
+          - name: 日期
+            description: "乘車日期，YYYY-MM-DD"
+          - name: 時段
+            description: "小時，00 到 23"
+          - name: 進站
+            description: "進站站名"
+          - name: 出站
+            description: "出站站名"
+          - name: 人次
+            description: "這個進出站組合在這個小時的人次"

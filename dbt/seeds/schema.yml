@@ -1,0 +1,19 @@
+version: 2
+seeds:
+  - name: rainfall_taipei_2025
+    description: "Daily rainfall at Taipei station in 2025 (365 rows). Source: Central Weather Administration (CWA) CODiS, Taipei station daily data, as pulled for the flower prototype. Columns: date, rainfall_mm (day total), rainfall_max_hourly_mm (wettest hour). Note: 6 dry December days (Dec 17, 18, 19, 24, 29, 30) had no hourly value in the prototype and daily rain 0.0, so their hourly value is filled as 0.0; leaf count is 0 either way. Re-pull from CODiS to verify."
+    columns:
+      - name: date
+        tests:
+          - unique
+          - not_null
+      - name: rainfall_mm
+        tests:
+          - not_null
+  - name: holidays_2025
+    description: "Taiwan public holidays and make-up workdays in 2025 (35 rows). Checked against the 2025 official holiday calendar: Lunar New Year Jan 25-Feb 2, Peace Memorial Day Feb 28-Mar 2, Children's Day / Tomb Sweeping Apr 3-6, Dragon Boat May 30-Jun 1, Mid-Autumn Oct 4-6, National Day Oct 10-12, plus Teachers' Day Sep 28, Retrocession Day Oct 25 and Constitution Day Dec 25. Only holidays and the one make-up workday (Sat Feb 8) are listed."
+    columns:
+      - name: date
+        tests:
+          - unique
+          - not_null

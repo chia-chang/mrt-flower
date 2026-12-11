@@ -1,0 +1,5 @@
+# dbt 自己產生的東西，不上 GitHub
+target/
+logs/
+dbt_packages/
+*.duckdb

@@ -1,0 +1,11 @@
+# dbt connection for this project only.
+# Run with: dbt run --profiles-dir .
+# DuckDB runs locally, no server, no cloud, no cost.
+# The database is a single local file: mrt_2025.duckdb
+# Telemetry is turned off in dbt_project.yml (flags), not here.
+mrt_dbt_2025:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: mrt_2025.duckdb

@@ -1,0 +1,57 @@
+version: 2
+models:
+  - name: stg_mrt_od_2025
+    description: "Cleaned 2025 Taipei MRT hourly OD trips. One row per entry station, exit station, and hour. 2025-01-01 to 2025-12-31, plus 2026-01-01 00:00-05:59 (the overnight tail of 2025-12-31's last petal)."
+    columns:
+      - name: trip_date
+        description: "Date of travel, 2025-01-01 to 2025-12-31, plus 2026-01-01 for the tail only."
+        tests:
+          - not_null
+      - name: hour
+        description: "Hour of day, 0 to 23."
+        tests:
+          - not_null
+      - name: entry_station
+        description: "Station where the trip started."
+        tests:
+          - not_null
+      - name: exit_station
+        description: "Station where the trip ended."
+        tests:
+          - not_null
+      - name: trips
+        description: "Number of trips for this OD pair in this hour. 0 is valid."
+        tests:
+          - not_null
+  - name: stg_rainfall_2025
+    description: "Daily rainfall at Taipei station (CWA CODiS), one row per day, from the rainfall seed."
+    columns:
+      - name: date
+        description: "Date, 2025-01-01 to 2025-12-31."
+        tests:
+          - unique
+          - not_null
+      - name: rainfall_mm
+        description: "That day's total rainfall in mm."
+        tests:
+          - not_null
+      - name: rainfall_max_hourly_mm
+        description: "The wettest single hour that day, in mm."
+        tests:
+          - not_null
+  - name: stg_holidays_2025
+    description: "Taiwan public holidays and make-up workdays in 2025, from the holiday seed. Only holidays and make-up workdays have a row."
+    columns:
+      - name: date
+        description: "Date of the holiday or make-up workday."
+        tests:
+          - unique
+          - not_null
+      - name: holiday_name
+        description: "Holiday name, e.g. 元旦, 春節, 補班."
+        tests:
+          - not_null
+      - name: holiday_type
+        description: "'holiday' for a day off, 'workday' for a make-up workday (補班)."
+        tests:
+          - not_null

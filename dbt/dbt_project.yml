@@ -1,0 +1,19 @@
+name: 'mrt_dbt_2025'
+version: '1.0.0'
+config-version: 2
+profile: 'mrt_dbt_2025'
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+models:
+  mrt_dbt_2025:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+# 關掉 dbt 的匿名使用統計（不影響任何功能）
+flags:
+  send_anonymous_usage_stats: false

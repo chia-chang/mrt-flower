@@ -1,0 +1,78 @@
+version: 2
+models:
+  - name: mart_daily_2025
+    description: "One row per day in 2025. Every number the flower needs: daily total, peak hour, peak ratio (centre star), 6 petal buckets, rainfall leaves, holiday colour, and stem-tilt anomaly. Feeds the flower visualisation."
+    columns:
+      - name: date
+        description: "Date, 2025-01-01 to 2025-12-31. One row per day."
+        tests:
+          - unique
+          - not_null
+      - name: daily_total
+        description: "Total MRT trips that calendar day, summed over all stations and hours 00:00-23:59."
+        tests:
+          - not_null
+      - name: peak_hour
+        description: "Hour with the most trips that day, 0 to 23."
+        tests:
+          - not_null
+      - name: peak_trips
+        description: "Trips in the peak hour that day."
+        tests:
+          - not_null
+      - name: peak_concentration
+        description: "Peak-hour trips divided by the day's total trips. Share of the day in one hour, 0 to 1. Easy to explain, but NOT the flower's centre star."
+        tests:
+          - not_null
+      - name: peak_ratio
+        description: "Peak-hour trips divided by mean hourly trips over operating hours 06:00-23:00. This IS the flower's centre star (its pk): 1 means a perfectly even day, higher means more concentrated."
+        tests:
+          - not_null
+      - name: v_06_09
+        description: "Petal 1: trips 06:00-09:00 (service day)."
+        tests:
+          - not_null
+      - name: v_09_12
+        description: "Petal 2: trips 09:00-12:00."
+        tests:
+          - not_null
+      - name: v_12_15
+        description: "Petal 3: trips 12:00-15:00."
+        tests:
+          - not_null
+      - name: v_15_18
+        description: "Petal 4: trips 15:00-18:00."
+        tests:
+          - not_null
+      - name: v_18_21
+        description: "Petal 5: trips 18:00-21:00."
+        tests:
+          - not_null
+      - name: v_21_24
+        description: "Petal 6: trips 21:00-24:00 plus next day 00:00-05:59 (overnight tail)."
+        tests:
+          - not_null
+      - name: petal_total
+        description: "Sum of the 6 petals. Service-day total, slightly different from daily_total because of the overnight tail."
+        tests:
+          - not_null
+      - name: rainfall_mm
+        description: "Taipei station daily rainfall in mm. From the CWA CODiS seed."
+        tests:
+          - not_null
+      - name: leaf_count
+        description: "Flower leaves: 0 if rain under 0.5mm, 1 if 0.5mm or more, 2 if heavy rain (daily 80mm+ or one hour 40mm+)."
+        tests:
+          - not_null
+      - name: day_type
+        description: "Flower colour: wk workday (incl. make-up workday), we weekend, nh public holiday."
+        tests:
+          - not_null
+      - name: baseline_median
+        description: "Median petal_total of the same kind of day (same weekday for workdays, Saturdays together, Sundays and holidays together). The stem-tilt baseline."
+        tests:
+          - not_null
+      - name: anomaly_pct
+        description: "Stem tilt: petal_total / baseline_median - 1, capped at -60% to +60%. Positive means busier than a usual day of that kind."
+        tests:
+          - not_null

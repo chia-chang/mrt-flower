@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: int_hourly_2025
+    description: "Total trips per date and hour, summed over all stations. 365 days x 24 hours, plus the 2026-01-01 overnight tail."
+    columns:
+      - name: trip_date
+        description: "Date of travel."
+        tests:
+          - not_null
+      - name: hour
+        description: "Hour of day, 0 to 23."
+        tests:
+          - not_null
+      - name: hourly_trips
+        description: "All trips in that hour, all stations."
+        tests:
+          - not_null
+  - name: int_buckets_2025
+    description: "The flower's 6 petals per service day (06:00 to next-day 06:00). One row per day in 2025."
+    columns:
+      - name: date
+        description: "Service date, 2025-01-01 to 2025-12-31."
+        tests:
+          - unique
+          - not_null
+      - name: v_21_24
+        description: "Last petal: 21:00-24:00 plus next day 00:00-05:59."
+        tests:
+          - not_null
