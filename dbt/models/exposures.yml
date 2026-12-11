@@ -1,0 +1,23 @@
+version: 2
+
+# Exposures：登記「誰在用 dbt 做出來的資料」。
+# 以前在公司：mart 接到 Tableau，Tableau 就是下游。
+# 這裡：mart 經過 scripts/export_mart.py 變成 JSON，給花朵頁 HTML 讀。
+# 寫在這裡之後，dbt docs 的 lineage 圖會一路畫到這個頁面，
+# 也可以用 dbt build --select +exposure:mrt_flower_page 只重建這個頁面需要的東西。
+
+exposures:
+  - name: mrt_flower_page
+    label: "2025 臺北捷運 365朵花"
+    type: dashboard
+    maturity: medium
+    description: >
+      一天一朵花的互動頁面。6 片花瓣 = 6 個時段的人次，
+      花心星星 = peak_ratio（尖峰集中度），莖的傾斜 = anomaly_pct，
+      葉子 = 雨量，顏色 = 平日 / 週末 / 國定假日。
+      資料流：mart_daily_2025 → scripts/export_mart.py →
+      data/processed/mart_daily_2025.json → web/index.html。
+    depends_on:
+      - ref('mart_daily_2025')
+    owner:
+      name: Chia Chang
