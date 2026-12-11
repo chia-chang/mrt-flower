@@ -64,10 +64,17 @@ models:
         description: "Flower leaves: 0 if rain under 0.5mm, 1 if 0.5mm or more, 2 if heavy rain (daily 80mm+ or one hour 40mm+)."
         tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2]
+                quote: false
       - name: day_type
         description: "Flower colour: wk workday (incl. make-up workday), we weekend, nh public holiday."
         tests:
           - not_null
+          - accepted_values:
+              arguments:
+                values: ['wk', 'we', 'nh']
       - name: baseline_median
         description: "Median petal_total of the same kind of day (same weekday for workdays, Saturdays together, Sundays and holidays together). The stem-tilt baseline."
         tests:
