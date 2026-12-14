@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: stg_metro__od_hourly
+    description: "Cleaned Taipei MRT hourly OD trips for var('year'). One row per entry station, exit station, and hour. Jan 1 to Dec 31, plus next Jan 1 00:00-05:59 (the overnight tail of Dec 31's last petal)."
+    columns:
+      - name: trip_date
+        description: "Date of travel, Jan 1 to Dec 31 of the year, plus next Jan 1 for the tail only."
+        tests:
+          - not_null
+      - name: hour
+        description: "Hour of day, 0 to 23."
+        tests:
+          - not_null
+      - name: entry_station
+        description: "Station where the trip started."
+        tests:
+          - not_null
+      - name: exit_station
+        description: "Station where the trip ended."
+        tests:
+          - not_null
+      - name: trips
+        description: "Number of trips for this OD pair in this hour. 0 is valid."
+        tests:
+          - not_null

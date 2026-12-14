@@ -8,16 +8,17 @@ version: 2
 
 exposures:
   - name: mrt_flower_page
-    label: "2025 臺北捷運 365朵花"
+    label: "每天一朵捷運花 A Year in Bloom"
     type: dashboard
     maturity: medium
     description: >
       一天一朵花的互動頁面。6 片花瓣 = 6 個時段的人次，
       花心星星 = peak_ratio（尖峰集中度），莖的傾斜 = anomaly_pct，
       葉子 = 雨量，顏色 = 平日 / 週末 / 國定假日。
-      資料流：mart_daily_2025 → scripts/export_mart.py →
-      data/processed/mart_daily_2025.json → web/index.html。
+      每一年各跑一次：fct_daily_ridership → scripts/export_mart.py →
+      data/processed/daily_ridership_YYYY.json → web/index.html（網頁上可以切換年份）。
     depends_on:
-      - ref('mart_daily_2025')
+      - ref('fct_daily_ridership')
+    url: https://chia-chang.github.io/mrt-flower/web/
     owner:
       name: Chia Chang

@@ -1,0 +1,34 @@
+version: 2
+models:
+  - name: stg_reference__rainfall
+    description: "Daily rainfall at Taipei station (CWA CODiS) for var('year'), one row per day, from the rainfall seed."
+    columns:
+      - name: date
+        description: "Date, Jan 1 to Dec 31 of the year."
+        tests:
+          - unique
+          - not_null
+      - name: rainfall_mm
+        description: "That day's total rainfall in mm."
+        tests:
+          - not_null
+      - name: rainfall_max_hourly_mm
+        description: "The wettest single hour that day, in mm."
+        tests:
+          - not_null
+  - name: stg_reference__holidays
+    description: "Taiwan public holidays and make-up workdays of var('year'), from the holiday seed. Only holidays and make-up workdays have a row."
+    columns:
+      - name: date
+        description: "Date of the holiday or make-up workday."
+        tests:
+          - unique
+          - not_null
+      - name: holiday_name
+        description: "Holiday name, e.g. 元旦, 春節, 補班."
+        tests:
+          - not_null
+      - name: holiday_type
+        description: "'holiday' for a day off, 'workday' for a make-up workday (補班)."
+        tests:
+          - not_null

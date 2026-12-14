@@ -1,10 +1,10 @@
 version: 2
 models:
-  - name: mart_daily_2025
-    description: "One row per day in 2025. Every number the flower needs: daily total, peak hour, peak ratio (centre star), 6 petal buckets, rainfall leaves, holiday colour, and stem-tilt anomaly. Feeds the flower visualisation."
+  - name: fct_daily_ridership
+    description: "One row per day of var('year'). Every number the flower needs: daily total, peak hour, peak ratio (centre star), 6 petal buckets, rainfall leaves, holiday colour, and stem-tilt anomaly. Feeds the flower visualisation."
     columns:
       - name: date
-        description: "Date, 2025-01-01 to 2025-12-31. One row per day."
+        description: "Date, Jan 1 to Dec 31 of the year. One row per day."
         tests:
           - unique
           - not_null

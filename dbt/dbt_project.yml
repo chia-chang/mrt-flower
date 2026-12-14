@@ -1,12 +1,20 @@
-name: 'mrt_dbt_2025'
+name: 'mrt_flower'
 version: '1.0.0'
 config-version: 2
-profile: 'mrt_dbt_2025'
+profile: 'mrt_flower'
 model-paths: ["models"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
+
+# 要做哪一年的花：預設 2025。
+# 做別的年份不用改這裡，執行時加 --vars，例如：
+#   dbt build --vars 'year: 2026'
+# 所有模型、測試、source 的檔案路徑都從這個變數算出日期範圍。
+vars:
+  year: 2025
+
 models:
-  mrt_dbt_2025:
+  mrt_flower:
     staging:
       +materialized: view
     intermediate:

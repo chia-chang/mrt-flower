@@ -3,5 +3,5 @@
 -- 如果差到 10% 以上，代表資料缺了一段（例如某個月的檔案沒讀到），要回頭檢查。
 select date, daily_total, petal_total,
        petal_total * 1.0 / daily_total - 1 as diff_pct
-from {{ ref('mart_daily_2025') }}
+from {{ ref('fct_daily_ridership') }}
 where abs(petal_total * 1.0 / daily_total - 1) > 0.10

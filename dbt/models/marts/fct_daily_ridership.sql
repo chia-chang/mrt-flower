@@ -1,4 +1,4 @@
--- Mart: one row per day in 2025. This is what the flower reads.
+-- Fact table (mart): one row per day of var('year'). This is what the flower reads.
 -- It feeds every part of the flower, not just petal size:
 --
 -- daily_total       = sum of all OD trips that calendar day (00:00-23:59).
@@ -12,10 +12,10 @@
 --   times busier the peak hour is than an average operating hour.
 --   Jan 1: 129,268 / mean = 1.6011. p = 1 would mean a perfectly even day.
 -- v_06_09 ... v_21_24 = the 6 petals, 3 hours each, service day 06:00 to
---   next-day 06:00 (see int_buckets_2025). Their sum is petal_total.
+--   next-day 06:00 (see int_daily_petals). Their sum is petal_total.
 -- petal_total       = sum of the 6 petals. Slightly different from
 --   daily_total: the petals run on service days, so Jan 1's 00:00-05:59
---   belongs to 2024-12-31, and 2026-01-01 00:00-05:59 belongs to 2025-12-31.
+--   belongs to the previous Dec 31, and next Jan 1 00:00-05:59 belongs to Dec 31.
 --   Over the year the two totals differ by about 0.01%.
 -- rainfall_mm, rainfall_max_hourly_mm = Taipei station, from the seed.
 -- leaf_count        = 0, 1 or 2 leaves. 0 if rain < 0.5mm; 1 if >= 0.5mm;
@@ -27,7 +27,7 @@
 --   the same weekday's workdays, a Saturday with Saturdays, a Sunday or
 --   holiday with Sundays and holidays. anomaly_pct = petal_total / baseline - 1,
 --   capped at +/-60% so a typhoon day does not bend the stem flat.
---   Quirk, same as the flower: 2025-02-08 is the only make-up Saturday,
+--   Quirk, same as the flower: in 2025, 2025-02-08 is the only make-up Saturday,
 --   so its group has one member (itself) and its anomaly is 0.
 with daily as (
     select
@@ -38,9 +38,9 @@ with daily as (
         max(hourly_trips) * 1.0 / sum(hourly_trips) as peak_concentration,
         max(case when hour between 6 and 23 then hourly_trips end) * 1.0
             / avg(case when hour between 6 and 23 then hourly_trips end) as peak_ratio
-    from {{ ref('int_hourly_2025') }}
-    where trip_date >= date '2025-01-01'
-      and trip_date <= date '2025-12-31'
+    from {{ ref('int_hourly_ridership') }}
+    where trip_date >= {{ year_start() }}
+      and trip_date <= {{ year_end() }}
     group by trip_date
 ),
 joined as (
@@ -86,9 +86,9 @@ joined as (
             else 'w' || extract(dow from d.date)::varchar
         end as day_group
     from daily d
-    left join {{ ref('int_buckets_2025') }} b on b.date = d.date
-    left join {{ ref('stg_rainfall_2025') }} r on r.date = d.date
-    left join {{ ref('stg_holidays_2025') }} h on h.date = d.date
+    left join {{ ref('int_daily_petals') }} b on b.date = d.date
+    left join {{ ref('stg_reference__rainfall') }} r on r.date = d.date
+    left join {{ ref('stg_reference__holidays') }} h on h.date = d.date
 ),
 with_baseline as (
     select

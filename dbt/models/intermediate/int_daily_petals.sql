@@ -1,11 +1,11 @@
--- Intermediate: the flower's 6 petals, one row per service day.
+-- Intermediate: the flower's 6 petals, one row per service day of var('year').
 -- A service day runs 06:00 to next-day 06:00, because the MRT's last
 -- trains run past midnight. So hours 00:00-05:59 belong to the PREVIOUS
 -- day's last bucket, not to their own calendar day.
 --
 -- Buckets (labels the flower shows): 06-09, 09-12, 12-15, 15-18, 18-21, 21-24.
 -- Bucket 6 (21-24) = hours 21, 22, 23 that day + hours 0-5 the next day.
--- That is why staging keeps 2026-01-01 00:00-05:59: it is 2025-12-31's
+-- That is why staging keeps the next year's Jan 1 00:00-05:59: it is Dec 31's
 -- last petal. Verified on January data: buckets 1-5 match the flower's
 -- prototype exactly, and bucket 6 matches once the next day's 00:00-05:59
 -- is added (e.g. 2025-01-01 bucket 6 = 152,201 + 11,256 = 163,457).
@@ -29,8 +29,8 @@ from (
             else 6
         end as bucket,
         hourly_trips
-    from {{ ref('int_hourly_2025') }}
+    from {{ ref('int_hourly_ridership') }}
 )
-where service_date >= date '2025-01-01'
-  and service_date <= date '2025-12-31'
+where service_date >= {{ year_start() }}
+  and service_date <= {{ year_end() }}
 group by service_date

@@ -134,14 +134,24 @@ body.en .hand{font-size:24px}body.en h1{font-size:48px}body.en .month h2{font-si
  .panel.tearing{animation:tear .42s cubic-bezier(.5,0,.75,.3) forwards}
  @keyframes tear{0%{transform:translateX(-50%) rotate(-1deg)}25%{transform:translate(-50%,-6px) rotate(-4deg)}100%{opacity:0;transform:translate(-20%,160px) rotate(18deg)}}
 }
+/* 標題上方的小眉標：短線＋年份＋台北捷運，用花的藍色把它和標題連在一起 */
+.kick{display:flex;align-items:center;margin:0 0 2px 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--wkI)}
+.kick .dash{display:inline-block;width:22px;height:2px;background:currentColor;border-radius:2px;margin-right:10px;opacity:.7}
+.kick .yr{font-weight:600;letter-spacing:.08em}
+.kick .place{margin-left:10px}
+.kick .pill{position:relative;display:inline-flex;align-items:center;border:1.3px solid currentColor;border-radius:999px;padding:0 9px 0 11px;gap:6px}
+.kick .pill:hover{background:var(--wkF)}
+.kick .pill select{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:none;padding:1px 0;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer;outline:none}
+.kick .pill:focus-within{box-shadow:0 0 0 2px var(--wkF)}
+.kick .pill svg{pointer-events:none}
 </style>
 </head>
 <body>
 <main>
 <header class="top">
   <div>
+    <p class="kick"><span class="dash"></span><span class="yr" id="yr">2025</span><span class="place"><span data-l="en">Taipei Metro</span><span data-l="zh">台北捷運</span></span></p>
     <h1><span data-l="en">A Year in Bloom</span><span data-l="zh">每天一朵捷運花</span><span class="badge" id="sampleBadge" hidden>sample</span></h1>
-    <p class="sub"><span data-l="en">Taipei Metro, 2025 · one flower a day</span><span data-l="zh">台北捷運的 2025 年</span></p>
   </div>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
 </header>
@@ -190,18 +200,22 @@ body.en .hand{font-size:24px}body.en h1{font-size:48px}body.en .month h2{font-si
 <div class="panel" id="panel" hidden role="dialog" aria-live="polite"></div>
 
 <section class="method" data-l="en">
+<div class="only2025">
 <h3>What the stars say</h3>
 <p><b>Calmest workdays</b>: Jan 24 (last day before Lunar New Year), Dec 31, May 2 (after Labor Day), Feb 8 (make-up Saturday). No real evening rush</p>
 <p><b>Busiest days off</b>: Labor Day, Constitution Day, Retrocession Day. Not everyone had the day off, so part of the commute remained</p>
+</div>
 <h3>Data</h3>
-<p>Taipei Rapid Transit Corporation hourly origin–destination ridership (Open Data License v1.0) · Central Weather Administration CODiS, Taipei station · every number comes from the dbt model <code>mart_daily_2025</code></p>
+<p>Taipei Rapid Transit Corporation hourly origin–destination ridership (Open Data License v1.0) · Central Weather Administration CODiS, Taipei station · every number comes from the dbt model <code>fct_daily_ridership</code></p>
 </section>
 <section class="method" data-l="zh">
+<div class="only2025">
 <h3>星星告訴我們的事</h3>
 <p><b>最悠閒的上班日</b>：1/24 春節前最後一天、12/31 跨年夜、5/2 勞動節隔天、2/8 補班的星期六，下班尖峰幾乎沒出現</p>
 <p><b>最忙碌的放假日</b>：勞動節、行憲紀念日、光復節，不是每個人都放假，還留著一部分通勤人潮</p>
+</div>
 <h3>資料來源</h3>
-<p>臺北捷運每日分時各站 OD 流量統計資料（政府資料開放授權條款第 1 版）· 中央氣象署 CODiS 臺北測站 · 所有數字來自 dbt 模型 <code>mart_daily_2025</code></p>
+<p>臺北捷運每日分時各站 OD 流量統計資料（政府資料開放授權條款第 1 版）· 中央氣象署 CODiS 臺北測站 · 所有數字來自 dbt 模型 <code>fct_daily_ridership</code></p>
 </section>
 </main>
 
@@ -210,9 +224,13 @@ body.en .hand{font-size:24px}body.en h1{font-size:48px}body.en .month h2{font-si
 
 <script type="module">
 // 資料不寫死在 HTML 裡，而是讀 dbt 產出的 JSON：
-// dbt（mart_daily_2025）→ dbt/scripts/export_mart.py → data/processed/mart_daily_2025.json → 這裡
+// dbt（fct_daily_ridership）→ dbt/scripts/export_mart.py → data/processed/daily_ridership_YYYY.json → 這裡
+// 每做一年就多一個 JSON，years.json 列出有哪些年份；網址加 ?year=2026 可以指定年份，預設最新的一年
 // 要用本機伺服器開（在 repo 最外層跑 python3 -m http.server），直接雙擊檔案會讀不到 JSON。
-const DATA = await fetch("../data/processed/mart_daily_2025.json").then(r => r.json());
+const YEARS = await fetch("../data/processed/years.json").then(r => r.ok ? r.json() : {years:[2025]}).then(j => j.years).catch(() => [2025]);
+const asked = +new URLSearchParams(location.search).get("year");
+const YEAR = YEARS.includes(asked) ? asked : YEARS[0];
+const DATA = await fetch(`../data/processed/daily_ridership_${YEAR}.json`).then(r => r.json());
 const LABELS = ["06–09","09–12","12–15","15–18","18–21","21–24"];
 const WD = ["日","一","二","三","四","五","六"];
 const WD_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -379,7 +397,7 @@ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-presse
 document.body.className = LANG;
 if (keep >= 0) show(keep, false);
 document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
-document.title = L("A Year in Bloom · Taipei Metro 2025", "每天一朵捷運花 · 台北捷運 2025");
+document.title = L(`A Year in Bloom · Taipei Metro ${YEAR}`, `每天一朵捷運花 · 台北捷運 ${YEAR}`);
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
   LANG = b.dataset.lang; try{history.replaceState(null, "", LANG==="zh" ? "#zh" : location.pathname+location.search);}catch(e){} render();});
@@ -462,6 +480,16 @@ if (!DATA.hasRain){
 }
 { const mo = document.getElementById("months"); mo.classList.add("intro"); render(); setTimeout(()=>mo.classList.remove("intro"), 3000); }
 
+// 年份：標題上方的年份、只屬於 2025 的發現
+document.getElementById("yr").textContent = YEAR;
+document.querySelectorAll(".only2025").forEach(e => e.hidden = YEAR !== 2025);
+// 有兩年以上，年份才變成可以點的小選單；只有一年時就是普通文字
+if (YEARS.length > 1){
+  const yr = document.getElementById("yr");
+  yr.className = "yr pill";
+  yr.innerHTML = `<select aria-label="Year">${YEARS.slice().sort().map(y => `<option ${y===YEAR?"selected":""}>${y}</option>`).join("")}</select><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+  yr.querySelector("select").onchange = e => { const q = new URLSearchParams(location.search); q.set("year", e.target.value); location.search = q.toString(); };
+}
 if (DATA.sample){
   document.getElementById("sampleBadge").hidden = false;
 }
