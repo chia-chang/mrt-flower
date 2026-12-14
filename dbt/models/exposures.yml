@@ -1,22 +1,23 @@
 version: 2
 
-# Exposures：登記「誰在用 dbt 做出來的資料」。
-# 以前在公司：mart 接到 Tableau，Tableau 就是下游。
-# 這裡：mart 經過 scripts/export_mart.py 變成 JSON，給花朵頁 HTML 讀。
-# 寫在這裡之後，dbt docs 的 lineage 圖會一路畫到這個頁面，
-# 也可以用 dbt build --select +exposure:mrt_flower_page 只重建這個頁面需要的東西。
+# Exposures: register who uses the data dbt builds.
+# Here the mart becomes JSON (scripts/export_mart.py) and the flower page reads it.
+# With this file, the dbt docs lineage graph runs all the way to the page, and
+#   dbt build --select +exposure:mrt_flower_page
+# rebuilds only what the page needs.
 
 exposures:
   - name: mrt_flower_page
-    label: "每天一朵捷運花 A Year in Bloom"
+    label: "A Year in Bloom"
     type: dashboard
     maturity: medium
     description: >
-      一天一朵花的互動頁面。6 片花瓣 = 6 個時段的人次，
-      花心星星 = peak_ratio（尖峰集中度），莖的傾斜 = anomaly_pct，
-      葉子 = 雨量，顏色 = 平日 / 週末 / 國定假日。
-      每一年各跑一次：fct_daily_ridership → scripts/export_mart.py →
-      data/processed/daily_ridership_YYYY.json → web/index.html（網頁上可以切換年份）。
+      Interactive page with one flower per day. 6 petals = trips in six 3-hour blocks,
+      centre star = peak_ratio (how concentrated the rush is), stem lean = anomaly_pct
+      (busier or quieter than a usual day of the same kind), leaves = rainfall,
+      colour = workday / weekend / public holiday.
+      Built once per year: fct_daily_ridership -> scripts/export_mart.py ->
+      data/processed/daily_ridership_YYYY.json -> web/index.html (year switch on the page).
     depends_on:
       - ref('fct_daily_ridership')
     url: https://chia-chang.github.io/mrt-flower/web/

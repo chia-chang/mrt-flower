@@ -1,18 +1,18 @@
-# macOS 系統檔案
+# macOS system files
 .DS_Store
 
-# 原始資料
+# Raw data (too large for git)
 data/raw/
 
-# DuckDB 資料庫及暫存檔
+# DuckDB database and temp files
 *.duckdb
 *.duckdb.wal
 .duckdb_tmp/
 
-# Python 虛擬環境
+# Python virtual environment
 .venv/
 
-# Jupyter 暫存檔
+# Jupyter checkpoints
 .ipynb_checkpoints/
 
 # API Keys

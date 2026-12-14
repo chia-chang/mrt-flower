@@ -19,9 +19,9 @@
 --   Over the year the two totals differ by about 0.01%.
 -- rainfall_mm, rainfall_max_hourly_mm = Taipei station, from the seed.
 -- leaf_count        = 0, 1 or 2 leaves. 0 if rain < 0.5mm; 1 if >= 0.5mm;
---   2 if heavy rain: daily >= 80mm or one hour >= 40mm (CWA "大雨" line).
+--   2 if heavy rain: daily >= 80mm or one hour >= 40mm (CWA heavy-rain threshold).
 -- is_holiday, holiday_name = from the holiday seed. Colour: wk = workday
---   (including make-up workday 補班), we = weekend, nh = public holiday.
+--   (including make-up workday), we = weekend, nh = public holiday.
 -- day_group, baseline_median, anomaly_pct = the stem tilt. Baseline is the
 --   median petal_total of the same kind of day: a workday is compared with
 --   the same weekday's workdays, a Saturday with Saturdays, a Sunday or

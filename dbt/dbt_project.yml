@@ -6,10 +6,10 @@ model-paths: ["models"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
-# 要做哪一年的花：預設 2025。
-# 做別的年份不用改這裡，執行時加 --vars，例如：
+# Which year to build. Default 2025.
+# To build another year, don't edit this; pass --vars when you run, e.g.:
 #   dbt build --vars 'year: 2026'
-# 所有模型、測試、source 的檔案路徑都從這個變數算出日期範圍。
+# Every model, test and the source file path derive their dates from this one setting.
 vars:
   year: 2025
 
@@ -22,6 +22,6 @@ models:
     marts:
       +materialized: table
 
-# 關掉 dbt 的匿名使用統計（不影響任何功能）
+# Turn off dbt's anonymous usage stats (no effect on results)
 flags:
   send_anonymous_usage_stats: false

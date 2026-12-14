@@ -25,10 +25,10 @@ models:
           - unique
           - not_null
       - name: holiday_name
-        description: "Holiday name, e.g. 元旦, 春節, 補班."
+        description: "Holiday name, in Chinese as published, e.g. New Year's Day, Lunar New Year, make-up workday."
         tests:
           - not_null
       - name: holiday_type
-        description: "'holiday' for a day off, 'workday' for a make-up workday (補班)."
+        description: "'holiday' for a day off, 'workday' for a make-up workday."
         tests:
           - not_null

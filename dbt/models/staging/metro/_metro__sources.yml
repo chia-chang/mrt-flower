@@ -1,29 +1,28 @@
 version: 2
 
-# Sources：原始資料的「入口登記」。
-# 以前在公司：資料在 AWS，用 yml 寫好 source，dbt 才知道去哪裡讀。
-# 這裡：資料是 repo 根目錄 data/raw/ 的每月 OD 檔（src/download_data.py 下載），概念一樣。
-# 檔名裡的年份來自 var('year')，所以換年份不用改這個檔案。
-# 路徑是相對於執行 dbt 的位置，所以要在 dbt/ 資料夾裡跑 dbt。
-# 之後如果資料搬到 S3，只要改 external_location 這一行，下游的 SQL 完全不用動。
+# Sources: register where the raw data lives, so models use source() instead of file paths.
+# The raw data is the monthly OD files in data/raw/ (downloaded by src/download_data.py).
+# The year in the file name comes from var('year'), so a new year needs no edit here.
+# The path is relative to where dbt runs, so run dbt inside the dbt/ folder.
+# If the data moves to S3 later, only external_location changes; no SQL downstream changes.
 
 sources:
   - name: metro
-    description: "臺北捷運每日分時各站 OD 流量統計資料（data.taipei），一個月一個 CSV，檔名 mrt_od_YYYY_MM.csv。一年約 3.6 GB，不放 GitHub。"
+    description: "Taipei Metro hourly origin-destination (OD) ridership by station (data.taipei). One CSV per month, named mrt_od_YYYY_MM.csv. About 3.6 GB a year, not stored in git."
     tables:
       - name: od_hourly
-        description: "一列 = 某天某小時，從某進站到某出站的人次。大部分是 0，這是正常的。12 月的檔案也包含隔年 1 月 1 日凌晨的資料。"
+        description: "One row = trips from one entry station to one exit station in one hour of one day. Most rows are 0, which is normal. The December file also holds the early hours of the next Jan 1."
         config:
-          # dbt-duckdb 的寫法：用 DuckDB 的 read_csv 一次讀那一年的 12 個月（* 是萬用字元）
+          # dbt-duckdb: DuckDB read_csv reads all 12 months of the year at once (* is a wildcard)
           external_location: "read_csv('../data/raw/mrt_od_{{ var('year') }}_*.csv', header = true, ignore_errors = true)"
         columns:
           - name: 日期
-            description: "乘車日期，YYYY-MM-DD"
+            description: "Trip date, YYYY-MM-DD."
           - name: 時段
-            description: "小時，00 到 23"
+            description: "Hour of day, 00 to 23."
           - name: 進站
-            description: "進站站名"
+            description: "Entry station name."
           - name: 出站
-            description: "出站站名"
+            description: "Exit station name."
           - name: 人次
-            description: "這個進出站組合在這個小時的人次"
+            description: "Trips for this station pair in this hour."

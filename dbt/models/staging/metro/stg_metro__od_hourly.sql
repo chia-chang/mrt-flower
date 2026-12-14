@@ -1,7 +1,7 @@
 -- Staging: clean one year of hourly OD files, nothing else.
 -- Source: metro.od_hourly, defined in models/staging/metro/_metro__sources.yml
 -- (the 12 monthly files of var('year') in data/raw/, not in git).
--- Source columns are Chinese: 日期, 時段, 進站, 出站, 人次
+-- Source column names are in Chinese (date, hour, entry, exit, trips) and renamed here.
 -- One row = one entry station -> one exit station, in one hour.
 -- Most rows are 0. That is normal: most OD pairs have no trips in a given hour.
 --

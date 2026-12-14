@@ -1,4 +1,4 @@
-# dbt 自己產生的東西，不上 GitHub
+# Files dbt generates on each run; not stored in git
 target/
 logs/
 dbt_packages/

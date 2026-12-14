@@ -1,8 +1,8 @@
--- mart 一天一列，所以列數一定等於那一年的天數：平年 365、閏年 366。
--- 天數直接用「隔年 1 月 1 日 − 今年 1 月 1 日」算，不寫死 365。
--- 之前出過 366 列的錯（12 月檔多帶了隔年 1 月 1 日），這個測試防止它再發生；
--- 某個月的檔案沒下載到，列數也會不對，一樣會被抓到。
--- dbt 的規則：查詢「回傳任何一列」就算失敗。
+-- The mart has one row per day, so its row count must equal the days in the year:
+-- 365, or 366 in a leap year. Computed as (next Jan 1 - this Jan 1), not hard-coded.
+-- Catches an extra row (e.g. the December file's next-year Jan 1 leaking in)
+-- and missing rows (e.g. a monthly file that was not downloaded).
+-- dbt rule: a test fails if its query returns any rows.
 select count(*) as days
 from {{ ref('fct_daily_ridership') }}
 having count(*) != ({{ next_year_start() }} - {{ year_start() }})
