@@ -1,100 +1,212 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台北捷運的一年，365 朵花</title>
+<title>A Year in Bloom · Taipei Metro 2025</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---bg:#F3EFEA;--card:#FBF9F6;--fg:#5E5650;--mut:#9A918A;--line:#E6DFD7;--soil:#E3D7C9;
+@font-face{font-family:"ChenYu";src:url(fonts/chenyu.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--hl:rgba(232,211,160,.55);--t1a:rgba(175,192,204,.55);--t1b:rgba(175,192,204,.38);--t2a:rgba(217,178,174,.55);--t2b:rgba(217,178,174,.38);--hand:"Gaegu","ChenYu","Huninn",cursive;
+--bg:#F6F5F1;--card:#FDFCFA;--fg:#5E5650;--mut:#9A918A;--line:#E6DFD7;--soil:#E3D7C9;
 --wk:#D9B2AE;--wks:#B08D89;--ho:#AFC0CC;--hos:#8A9DAB;
 --wkI:#7189A6;--wkF:#DDE5ED;--weI:#C29490;--weF:#F2E2DF;--nhI:#A5645F;--nhF:#E4BFBA;--ink:#7189A6;--tint:#DDE5ED;--stem:#94A588;--leaf:#BAC7A9;--leafs:#8E9E80;--core:#E8D3A0;--cores:#C9AE72}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
-main{max-width:1120px;margin:0 auto;padding:32px 16px 180px}
-h1{font-size:28px;font-weight:400;letter-spacing:.04em;margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 20px}
+body{margin:0;color:var(--fg);font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;
+ background-color:var(--bg);
+ background-image:radial-gradient(rgba(150,140,130,.22) 1px,transparent 1.2px);
+ background-size:22px 22px;background-position:11px 11px}
+.hand{font-family:var(--hand)}
+main{max-width:1000px;margin:0 auto;padding:56px clamp(20px,6vw,72px) 300px}
+h1{font-family:var(--hand);font-size:42px;font-weight:700;letter-spacing:.03em;margin:0;line-height:1.15}
+h1>span[data-l]{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);padding:0 4px}
+.sub{color:var(--mut);margin:4px 0 0}
 .badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:#EADFD0;color:#7D6A55;margin-left:8px;vertical-align:middle}
-.key{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:var(--card);border-radius:20px;padding:16px 20px;margin-bottom:28px}
-.key svg{width:220px;height:200px;flex:none}
-.key svg text{font-size:10px;fill:var(--mut);font-family:inherit}
-.leg{font-size:14px;color:var(--fg);flex:1;min-width:220px}
-.leg div{margin:6px 0;display:flex;align-items:center;gap:8px}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none}
-.coreKey{display:flex;gap:6px;align-items:flex-end;font-size:11px;color:var(--mut)}
-.coreKey figure{margin:0;text-align:center}
-.coreKey svg{width:46px;height:46px;display:block;margin:0 auto}
-.toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:-12px 0 20px 4px}
-.toggle button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:2px 12px;cursor:pointer}
-.toggle button[aria-pressed="true"]{border-color:var(--wkI);background:var(--wkF)}
-.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.month{background:var(--card);border-radius:20px;padding:14px 12px 10px}
-.month h2{font-size:17px;font-weight:400;margin:0 0 2px 6px;letter-spacing:.06em}
+body.en [data-l="zh"],body.zh [data-l="en"]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lang{display:flex;gap:4px;margin-top:6px}
+.lang button,.toggle button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:2px 12px;cursor:pointer}
+.lang button[aria-pressed="true"],.toggle button[aria-pressed="true"]{border-color:var(--wkI);background:var(--wkF)}
+.legend{position:relative;background:var(--card);border-radius:6px;padding:22px 22px 10px;margin:26px 0 44px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 22px rgba(94,86,80,.10);transform:rotate(-.35deg)}
+/* 紙膠帶 */
+.legend::before,.legend::after{content:"";position:absolute;z-index:1;box-shadow:0 1px 1.5px rgba(0,0,0,.06);
+ /* 兩端剪成不規則鋸齒，像用手撕下來的紙膠帶 */
+ clip-path:polygon(3% 0,97% 0,100% 14%,96% 30%,99% 47%,95% 63%,100% 80%,97% 100%,4% 100%,0 86%,4% 70%,1% 52%,5% 36%,0 18%)}
+/* 左邊：斜斜跨過左上角 */
+.legend::before{left:-26px;top:6px;width:118px;height:24px;transform:rotate(-34deg);background:repeating-linear-gradient(115deg,var(--t1a) 0 6px,var(--t1b) 6px 12px)}
+/* 右下角：短一點、角度和顏色不同，跟左上角那條呼應但不對稱 */
+.legend::after{right:-24px;bottom:-4px;width:96px;height:22px;transform:rotate(-28deg);background:var(--t2a);opacity:.85;
+ clip-path:polygon(5% 0,96% 0,100% 22%,97% 45%,100% 70%,95% 100%,2% 100%,5% 78%,0 55%,4% 30%,0 10%)}
+.key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 0}
+@media (max-width:600px){.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kc{text-align:center;padding:0 6px}
+.kc+.kc{border-left:1px solid var(--line)}
+.kv{height:78px;display:flex;justify-content:center;align-items:flex-end;margin:0 auto 8px}
+svg.kv{display:block;width:130px}
+.kc svg text{font-size:11px;fill:var(--mut);font-family:inherit}
+.kc h2{font-family:var(--hand);font-size:22px;font-weight:700;margin:0;letter-spacing:.06em;color:var(--fg)}
+.kc .q{margin:0;font-size:13px;color:var(--mut)}
+.kc .def{display:none;margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.65;text-align:left;border-top:1px dashed var(--line);padding-top:8px}
+.legend.open .kc .def{display:block}
+.trio{gap:2px}
+.trio{align-items:flex-start}
+.trio figure{margin:0;width:44px;font-size:10px;color:var(--mut);line-height:1.25;text-align:center;height:78px;display:flex;flex-direction:column;justify-content:flex-start}
+.trio figure>svg{flex:none}
+.trio svg{width:42px;height:54px;display:block;overflow:visible}
+.trio.star svg{height:32px;width:32px;margin:14px auto 8px}
+.lbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--mut)}
+.more{font:inherit;font-size:12px;color:var(--mut);background:none;border:none;cursor:pointer;padding:6px 4px;border-radius:8px}
+.more:hover{color:var(--fg)}
+.legend.open .car{display:inline-block;transform:rotate(180deg)}
+.hint{padding:6px 4px}
+@media (max-width:600px){.kc+.kc{border-left:none}.kc:nth-child(2n){border-left:1px solid var(--line)}}
+@media (max-width:860px){.trio figure{width:36px}.trio svg{width:36px;height:48px}svg.kv{width:110px}.kc h2{font-size:17px}.kc .q{font-size:12px}}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+@media (max-width:900px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.months{grid-template-columns:1fr}}
+.month{padding:6px 0 0}
+.month h2{font-family:var(--hand);font-size:21px;font-weight:700;margin:0 0 2px 2px;letter-spacing:.04em;display:inline-block;padding:0 6px;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 90%,transparent 90%)}
 .wd,.week{display:grid;grid-template-columns:repeat(7,1fr)}
 .wd span{font-size:11px;color:var(--mut);text-align:center}
 .week{border-bottom:4px solid var(--soil);border-radius:3px;margin-bottom:6px}
-.cell{position:relative;aspect-ratio:4/5;cursor:pointer;border-radius:12px;transition:background .15s}
+.cell{position:relative;aspect-ratio:5/7;cursor:pointer;border-radius:12px;transition:background .15s;display:flex;flex-direction:column}
 .cell.sel{box-shadow:inset 0 0 0 1.5px var(--tint)}
-.cell svg{width:100%;height:100%;display:block;overflow:visible}
-.cell .n{position:absolute;top:2px;left:5px;font-size:9px;color:var(--mut)}
+.cell svg{width:100%;flex:1;min-height:0;display:block;overflow:visible}
+.cell .n{display:block;height:11px;line-height:11px;font-size:9px;color:var(--mut);text-align:center;flex:none;margin-top:2px}
 @media (prefers-reduced-motion:no-preference){
  .cell .bloom{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
  .cell:hover .bloom{transform:rotate(14deg) scale(1.06)}
+ /* 開場：花一朵一朵冒出來，從 1/1 開到 12/31 */
+ .intro .cell svg{transform-origin:50% 100%;animation:sprout .55s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i) * 4ms)}
+ .intro .cell .bloom{animation:bloom .6s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(var(--i) * 4ms + .25s)}
+ @keyframes sprout{from{transform:scaleY(0);opacity:0}}
+ @keyframes bloom{from{transform:scale(0) rotate(-40deg)}}
+ /* 被選到的花輕輕搖 */
+ .cell.sel .bloom{animation:sway 2.6s ease-in-out infinite}
+ @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) scale(1.04)}}
+ /* 面板滑上來，長條圖從左邊長出來 */
+ .panel.opening{animation:up .35s cubic-bezier(.3,1.3,.5,1)}
+ @keyframes up{from{opacity:0;transform:translate(-50%,18px)}}
+ .bar{transform-origin:left;animation:grow .5s cubic-bezier(.3,1.2,.5,1) backwards}
+ .bars .bar:nth-child(3n+2){animation-delay:calc(var(--k) * 40ms)}
+ @keyframes grow{from{transform:scaleX(0)}}
+ /* 圖例的小花也會呼吸 */
+ .kc:hover .bloom{animation:sway 2.6s ease-in-out infinite}
 }
-.panel{position:sticky;bottom:14px;margin-top:28px;background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 6px 24px rgba(94,86,80,.12);max-width:560px;margin-left:auto;margin-right:auto}
-.panel .t{font-size:16px}
-.panel .m{color:var(--mut);font-size:14px}
-.bars{display:grid;grid-template-columns:44px 1fr 58px;gap:4px 10px;font-size:12px;margin-top:10px;align-items:center;color:var(--mut)}
+.panel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--card);border-radius:8px;padding:16px 20px 14px;box-shadow:0 10px 40px rgba(94,86,80,.18);z-index:5}
+.ph{display:flex;align-items:center;gap:8px}
+.ph .t{font-size:16px;flex:1}
+.chip{font-size:11px;padding:1px 9px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.ib{font:inherit;border:none;background:none;color:var(--mut);font-size:18px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}
+.ib:hover{background:var(--line);color:var(--fg)}
+.big{font-size:26px;letter-spacing:.02em;margin:2px 0 8px}
+.big small{font-size:13px;color:var(--mut);margin-left:6px}
+.facts{margin:0 0 10px;padding:0;list-style:none;font-size:13.5px;color:var(--fg)}
+.facts li{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.facts .ic{width:18px;text-align:center;color:var(--mut);flex:none}
+.facts .s{color:var(--mut)}
+.bt{font-size:12px;color:var(--mut);margin:4px 0 4px}
+.bars{display:grid;grid-template-columns:44px 1fr 52px;gap:4px 10px;font-size:12px;align-items:center;color:var(--mut)}
+.bars span:last-child,.bars span:nth-child(3n){text-align:right}
 .bar{height:10px;border-radius:999px}
-.method{margin-top:48px;color:var(--mut);font-size:14px;max-width:720px}
+.cell:focus-visible{outline:2px solid var(--wkI);outline-offset:-2px}
+.pk{color:var(--fg)}
+.keys{font-size:11px;color:var(--mut);margin-top:8px;text-align:right}
+.method{margin-top:64px;color:var(--mut);font-size:14px;max-width:720px}
 .method h3{color:var(--fg);font-size:16px;font-weight:400;margin:26px 0 4px}
 code{font-size:13px;background:#EDE6DD;padding:1px 5px;border-radius:6px}
+/* 辰宇落雁只有細體：不讓瀏覽器假加粗，改用很細的描邊稍微加厚 */
+body.zh h1,body.zh .month h2,body.zh .kc h2,body.zh .hand{font-weight:400;-webkit-text-stroke:.35px currentColor;letter-spacing:.06em}
+body.zh h1{font-size:46px}
+body.en .hand{font-size:24px}body.en h1{font-size:48px}body.en .month h2{font-size:24px}body.en .kc h2{font-size:25px}
+/* 便利貼面板 */
+.panel{background:#FFFEFB;border-radius:2px 2px 6px 6px;transform:translateX(-50%) rotate(-1deg);box-shadow:0 1px 1px rgba(0,0,0,.04),0 14px 30px rgba(94,86,80,.16);
+ -webkit-mask:linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) 0 0/14px 10px repeat-x;
+ mask:linear-gradient(#000,#000) 0 10px/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) 0 0/14px 10px repeat-x;padding-top:22px}
+.panel .bar{box-shadow:none}
+.panel{box-shadow:inset 0 0 0 1px #E6DFD7,inset 0 -3px 0 #EEE8E0}
+@media (prefers-reduced-motion:no-preference){
+ .panel.opening{animation:stick .45s cubic-bezier(.25,1.4,.5,1)}
+ @keyframes stick{0%{opacity:0;transform:translate(-50%,-40px) rotate(-7deg) scale(1.06)}60%{opacity:1;transform:translate(-50%,4px) rotate(-.5deg) scale(1)}100%{transform:translateX(-50%) rotate(-1deg)}}
+ .panel.tearing{animation:tear .42s cubic-bezier(.5,0,.75,.3) forwards}
+ @keyframes tear{0%{transform:translateX(-50%) rotate(-1deg)}25%{transform:translate(-50%,-6px) rotate(-4deg)}100%{opacity:0;transform:translate(-20%,160px) rotate(18deg)}}
+}
 </style>
 </head>
 <body>
 <main>
-<h1>台北捷運的一年，365 朵花<span class="badge" id="sampleBadge" hidden>示意資料</span></h1>
-<p class="sub" id="sub">每一朵花是一天。花瓣是那天不同時段的全系統進站人次，花瓣越大人越多。</p>
-
-<div class="key">
-  <svg viewBox="-110 -100 220 200" id="keySvg"></svg>
-  <div class="leg">
-    <div>每片花瓣 = 3 小時，正上方是早上 6 點，順時針轉一圈到半夜（過了午夜搭末班車的人，算在最後一片）</div>
-    <div><span class="dot" style="border:2px solid var(--wkI);background:var(--wkF)"></span>上班日　<span class="dot" style="border:2px solid var(--weI);background:var(--weF)"></span>週末　<span class="dot" style="border:2px solid var(--nhI);background:var(--nhF)"></span>國定假日與連假</div>
-    <div>莖往右歪 = 比平常多人，往左歪 = 比平常少人，站得直 = 普通的一天</div>
-    <div id="leafLeg">葉子 1 片 = 有下雨，2 片 = 大雨（氣象署標準）</div>
-    <div id="coreLeg">花心星星越尖 = 那天人潮越集中在某個尖峰時段，越圓鈍 = 一整天比較平均</div>
-    <div>點一朵花，看那天的詳細數字</div>
+<header class="top">
+  <div>
+    <h1><span data-l="en">A Year in Bloom</span><span data-l="zh">每天一朵捷運花</span><span class="badge" id="sampleBadge" hidden>sample</span></h1>
+    <p class="sub"><span data-l="en">Taipei Metro, 2025 · one flower a day</span><span data-l="zh">台北捷運的 2025 年</span></p>
   </div>
-  <div class="coreKey" id="coreKey"></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+</header>
+
+<div class="legend" id="legend">
+<div class="key">
+  <div class="kc">
+    <svg viewBox="-74 -66 148 126" id="kPetal" class="kv"></svg>
+    <h2><span data-l="en">Petals</span><span data-l="zh">花瓣</span></h2>
+    <p class="q"><span data-l="en">How busy, and when?</span><span data-l="zh">人流狀況</span></p>
+    <p class="def"><span data-l="en">Each petal = riders in 3 hours<br>Clockwise from 6 am<br>Area ∝ riders</span><span data-l="zh">每片 = 3 小時的進站人次<br>從早上 6 點順時針到半夜<br>面積和人數成正比</span></p>
+  </div>
+  <div class="kc">
+    <div class="trio kv" id="kColor"></div>
+    <h2><span data-l="en">Color</span><span data-l="zh">顏色</span></h2>
+    <p class="q"><span data-l="en">What kind of day?</span><span data-l="zh">今天是哪種日子？</span></p>
+    <p class="def"><span data-l="en">Workday (incl. make-up days)<br>Weekend<br>Public holiday or long weekend</span><span data-l="zh">上班日（含補班）<br>週末<br>國定假日與連假</span></p>
+  </div>
+  <div class="kc">
+    <div class="trio kv" id="kStem"></div>
+    <h2><span data-l="en">Stem</span><span data-l="zh">莖</span></h2>
+    <p class="q"><span data-l="en">Busier than usual?</span><span data-l="zh">比平常忙嗎？</span></p>
+    <p class="def"><span data-l="en">Today ÷ median of same kind of day − 1<br>Workdays: same weekday<br>Saturdays; Sundays with holidays<br>Leans fully at ±20%</span><span data-l="zh">今天 ÷ 同類日子中位數 − 1<br>上班日：比同一個星期幾<br>週六比週六，週日和假日一起<br>±20% 就歪到底</span></p>
+  </div>
+  <div class="kc">
+    <div class="trio kv" id="kLeaf"></div>
+    <h2><span data-l="en">Leaves</span><span data-l="zh">葉子</span></h2>
+    <p class="q"><span data-l="en">Did it rain?</span><span data-l="zh">有沒有下雨？</span></p>
+    <p class="def"><span data-l="en">Taipei station daily rain<br>Under 0.5 mm: none<br>0.5 mm or more: one<br>Heavy rain: two<br>(≥80 mm a day or ≥40 mm an hour)</span><span data-l="zh">臺北測站日雨量<br>未滿 0.5 毫米：沒有<br>0.5 毫米以上：1 片<br>大雨：2 片<br>（日雨量 ≥80 或時雨量 ≥40）</span></p>
+  </div>
+  <div class="kc">
+    <div class="trio star kv" id="kStar"></div>
+    <h2><span data-l="en">Star</span><span data-l="zh">星星</span></h2>
+    <p class="q"><span data-l="en">One big rush hour?</span><span data-l="zh">人潮集中嗎？</span></p>
+    <p class="def"><span data-l="en">Busiest hour ÷ average hour<br>6 am to 11 pm only<br>1× = perfectly even day</span><span data-l="zh">最忙一小時 ÷ 平均每小時<br>只算 6 點到 23 點<br>1 倍 = 整天一樣多</span></p>
+  </div>
 </div>
-<div class="toggle" role="group" aria-label="花心樣式">花心
-  <button type="button" data-core="star">星星</button><button type="button" data-core="dot">圓點（前一版）</button>
+
+<div class="lbar"><button type="button" class="more" id="moreBtn" aria-expanded="false"><span data-l="en">Exact definitions</span><span data-l="zh">看精確定義</span> <span class="car">▾</span></button>
+<span class="hint"><span data-l="en">Tap any flower for that day</span><span data-l="zh">點一朵花，看那一天</span></span></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="wobDefs"></defs></svg>
 <div class="months" id="months"></div>
 
-<div class="panel" id="panel"><span class="m">點一朵花看細節</span></div>
+<div class="panel" id="panel" hidden role="dialog" aria-live="polite"></div>
 
-<section class="method">
-<h3>怎麼算的</h3>
-<p>1. 原始資料是每天、每小時、每組起訖站的人次。把同一小時所有起訖組合加總，得到全系統每小時進站量 <code>E(d, h)</code>。</p>
-<p>2. 營運時間 6 點到 24 點切成 6 段，每段 3 小時。第 k 片花瓣的值 <code>v(d, k)</code> 是那 3 小時的總和；凌晨 0 到 5 點的末班車尾流算進前一天的 21 到 24 點。</p>
-<p>3. 花瓣長度 <code>L = c × √(v / V)</code>。花瓣形狀固定、只等比例縮放，面積 ∝ L² ∝ v，所以面積和人數成正比，整朵花的總面積也和當天總人數成正比。</p>
-<p>4. 所有花共用同一個尺度 <code>V</code>，取全年所有花瓣數值的第 99 百分位數，避免單一極端日把其他花都壓扁。</p>
-<p>5. 莖的傾斜 <code>a = 當天總量 ÷ 基準 − 1</code>。基準是同類型日子的總量中位數：上班日跟同一個星期幾的上班日比，週六跟一般週六比，週日與國定假日跟一般週日比。所以放假人少不算異常，只有「出乎意料」的日子才會歪。傾斜在 ±60% 封頂，避免颱風假整根倒下。</p>
-<p id="rainMethod">6. 葉子是臺北測站當日雨量分級。未滿 0.5 毫米視為雨跡，沒有葉子；0.5 毫米以上一片；達到中央氣象署「大雨」標準（累積 80 毫米以上，或時雨量 40 毫米以上）兩片。官方定義看的是任意連續 24 小時，這裡用的是日曆日累積，跨午夜的降雨可能被低估。</p>
-<p id="coreMethod">7. 花心星星的尖度是尖峰集中度 <code>p = max E(d, h) ÷ mean E(d, h)</code>，h 是 6 點到 23 點的每一小時，也就是最忙那一小時是當天每小時平均的幾倍。p = 1 代表一整天完全平均，數字越大人潮越擠在同一個鐘頭。花瓣是 3 小時加總，會把上下班那一個小時的尖峰抹平，星星補回這個花瓣看不到的資訊。星星的內徑比例 <code>ρ = 0.66 − 0.48 × t</code>，<code>t = (p − P₁) ÷ (P₉₉ − P₁)</code> 封頂在 0 到 1，P₁、P₉₉ 是全年 p 的第 1 與第 99 百分位數，和花瓣一樣全年共用一把尺。星星外徑固定，只變尖度，避免和整朵花的大小（當天總量）搶意思。</p>
+<section class="method" data-l="en">
+<h3>What the stars say</h3>
+<p><b>Calmest workdays</b>: Jan 24 (last day before Lunar New Year), Dec 31, May 2 (after Labor Day), Feb 8 (make-up Saturday). No real evening rush</p>
+<p><b>Busiest days off</b>: Labor Day, Constitution Day, Retrocession Day. Not everyone had the day off, so part of the commute remained</p>
+<h3>Data</h3>
+<p>Taipei Rapid Transit Corporation hourly origin–destination ridership (Open Data License v1.0) · Central Weather Administration CODiS, Taipei station · every number comes from the dbt model <code>mart_daily_2025</code></p>
+</section>
+<section class="method" data-l="zh">
+<h3>星星告訴我們的事</h3>
+<p><b>最悠閒的上班日</b>：1/24 春節前最後一天、12/31 跨年夜、5/2 勞動節隔天、2/8 補班的星期六，下班尖峰幾乎沒出現</p>
+<p><b>最忙碌的放假日</b>：勞動節、行憲紀念日、光復節，不是每個人都放假，還留著一部分通勤人潮</p>
 <h3>資料來源</h3>
-<p>捷運：臺北大眾捷運股份有限公司，〈臺北捷運每日分時各站OD流量統計資料〉，政府資料開放平臺，政府資料開放授權條款第 1 版。</p>
-<p>雨量：交通部中央氣象署觀測資料查詢系統（CODiS），臺北測站日資料。</p>
+<p>臺北捷運每日分時各站 OD 流量統計資料（政府資料開放授權條款第 1 版）· 中央氣象署 CODiS 臺北測站 · 所有數字來自 dbt 模型 <code>mart_daily_2025</code></p>
 </section>
 </main>
+
+
+
 
 <script type="module">
 // 資料不寫死在 HTML 裡，而是讀 dbt 產出的 JSON：
@@ -103,6 +215,13 @@ code{font-size:13px;background:#EDE6DD;padding:1px 5px;border-radius:6px}
 const DATA = await fetch("../data/processed/mart_daily_2025.json").then(r => r.json());
 const LABELS = ["06–09","09–12","12–15","15–18","18–21","21–24"];
 const WD = ["日","一","二","三","四","五","六"];
+const WD_EN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MON_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+// 語言：預設英文，網址加 #zh 或按「中文」切換
+let LANG = /zh/.test(location.hash) ? "zh" : "en";
+const L = (en, zh) => LANG === "zh" ? zh : en;
+const HOL_EN = {"元旦":"New Year's Day","除夕":"Lunar New Year's Eve","春節":"Lunar New Year","春節連假":"Lunar New Year break","春節連假（彈性放假）":"Lunar New Year break","補班":"Make-up workday","和平紀念日":"Peace Memorial Day","和平紀念日連假":"Peace Memorial Day weekend","兒童節及清明節":"Children's Day & Tomb Sweeping Day","兒童節補假":"Children's Day (observed)","清明連假":"Tomb Sweeping weekend","勞動節":"Labor Day","端午節":"Dragon Boat Festival","端午節補假":"Dragon Boat Festival (observed)","端午連假":"Dragon Boat weekend","教師節":"Teachers' Day","教師節補假":"Teachers' Day (observed)","教師節連假":"Teachers' Day weekend","中秋節":"Mid-Autumn Festival","中秋連假":"Mid-Autumn weekend","國慶日":"National Day","國慶連假":"National Day weekend","光復節":"Retrocession Day","光復節補假":"Retrocession Day (observed)","光復節連假":"Retrocession Day weekend","行憲紀念日":"Constitution Day"};
+const holName = h => LANG === "zh" ? h.name : (HOL_EN[h.name] || h.name);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const all = DATA.days.flatMap(d => d.v).sort((a,b)=>a-b);
@@ -123,7 +242,9 @@ function groupKey(d){
   if (w === 6 && !(d.h && d.h.type === "holiday")) return "sat";
   return "sun";
 }
-const GROUP_NAME = k => k==="sat" ? "一般週六" : k==="sun" ? "一般週日與假日" : "一般的上班日週"+WD[+k.slice(1)];
+const DAY_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const GROUP_NAME = k => k==="sat" ? L("a usual Saturday","平常的星期六") : k==="sun" ? L("a usual Sunday or holiday","平常的星期日和假日") : L("a usual "+DAY_EN[+k.slice(1)], "平常的星期"+WD[+k.slice(1)]);
+const hourName = h => L(h===0?"midnight":h<12?`${h} am`:h===12?"noon":`${h-12} pm`, h<12?`早上 ${h} 點`:h===12?"中午 12 點":h<18?`下午 ${h-12} 點`:`晚上 ${h-12} 點`);
 
 // 基準：同類型日子的中位數（排除國定假日本身以外的特殊日影響有限，用中位數抗極端值）
 const base = {};
@@ -148,7 +269,7 @@ function star(R, rho){
     s += (i?"L":"M") + (r*Math.cos(an)).toFixed(2) + "," + (r*Math.sin(an)).toFixed(2);}
   return s + "Z";
 }
-let CORE = location.hash === "#dot" ? "dot" : "star";
+let CORE = "star";
 function core(d, k, inkc, rho){
   if (CORE === "dot") return `<circle r="${1.9*k}" fill="${inkc}"/>`;
   return `<path d="${star(6.2*k, rho==null?starRho(peak(d)):rho)}" fill="${inkc}" stroke="${inkc}" stroke-width="${.7*k}" stroke-linejoin="round"/>`;
@@ -174,10 +295,10 @@ function leaf(x,y,s,k){return `<path d="M${x},${y} q${6*s*k},${-7*k} ${12*s*k},$
 
 // 一株花。ground: 地面 y；fy: 花心高度；c: 最大花瓣長度
 function plant(d, opt){
-  const {ground=26, fy=-16, c=20, maxLean=12, nLeaves=leaves(d), a=anomaly(d), labels=false, rho=null} = opt||{};
+  const {ground=26, fy=-16, c=20, maxLean=12, nLeaves=leaves(d), a=anomaly(d), labels=false, rho=null, free=false} = opt||{};
   const off = isOff(d);
   const cat = catOf(d), fill = `var(--${cat}F)`, inkc = `var(--${cat}I)`;
-  const lean = Math.max(-.6, Math.min(.6, a)) / .6 * maxLean;
+  const lean = Math.max(-.2, Math.min(.2, a)) / .2 * maxLean;  // ±20% 就歪到底（全年 99% 的日子在這範圍內）
   const cx = 0, tx = lean, k = c/18, sw = 2.3*k;
   const wob = "wob" + ((+d.d.slice(8) + +d.d.slice(5,7)) % 4);
   const ink = `fill="none" stroke="var(--stem)" stroke-linecap="round" stroke-linejoin="round"`;
@@ -197,82 +318,152 @@ function plant(d, opt){
   if (labels){
     LABELS.forEach((t,i)=>{const ang=(i*60-90)*Math.PI/180, r=c*1.25+10;
       let x=r*Math.cos(ang), y=r*Math.sin(ang)+3, anc=Math.abs(x)<5?"middle":(x>0?"start":"end");
-      if (i===3){x=c*.5; y=c*1.05; anc="start";}
+      if (i===3 && !free){x=c*.5; y=c*1.05; anc="start";}
       h += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}">${t}</text>`;});
   }
   return h + `</g></g>`;
 }
 
 function render(){
-// 圖例：用一朵代表性的上班日
+// 圖例：每個視覺元素一張小卡，用小花示範
 (function(){
-  const ex = {d:"2025-03-04", v:[1,1,1,1,1,1].map(()=>V*.55), h:null, r:null};
-  document.getElementById("keySvg").innerHTML =
-    `<line x1="-60" y1="88" x2="60" y2="88" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>` +
-    plant(ex, {ground:86, fy:-28, c:38, maxLean:0, nLeaves:DATA.hasRain?2:0, a:0, labels:true, rho:CORE==="star"?starRho((P1+P99)/2):null});
-  const ck = document.getElementById("coreKey");
-  ck.hidden = document.getElementById("coreLeg").hidden = CORE !== "star";
-  ck.innerHTML = [[P1,"平均"],[(P1+P99)/2,""],[P99,"集中"]].map(([p,t])=>
-    `<figure><svg viewBox="-12 -12 24 24"><g filter="url(#wob1)"><path d="${star(9,starRho(p))}" fill="var(--wkI)" stroke="var(--wkI)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>${t||"&nbsp;"}</figure>`).join("");
+  const M = V*.55, even = [M,M,M,M,M,M];
+  const mk = (d, opt) => plant(Object.assign({v:even, h:null, r:null}, d), Object.assign({nLeaves:0, a:0, rho:CORE==="star"?starRho((P1+P99)/2):null}, opt));
+  const box = (svg, label, vb="-30 -48 60 75") => `<figure><svg viewBox="${vb}">${svg}</svg>${label}</figure>`;
+  const ground = `<line x1="-22" y1="26" x2="22" y2="26" stroke="var(--soil)" stroke-width="3" stroke-linecap="round"/>`;
+  const shape = [.35,.6,.5,.75,1,.45].map(x=>x*V*.9);
+  document.getElementById("kPetal").innerHTML = mk({d:"2025-03-04", v:shape}, {ground:0, fy:0, c:36, maxLean:0, labels:true, free:true});
+  document.getElementById("kColor").innerHTML =
+    box(ground+mk({d:"2025-03-04"},{}), L("Workday","上班日")) +
+    box(ground+mk({d:"2025-03-08"},{}), L("Weekend","週末")) +
+    box(ground+mk({d:"2025-01-01", h:{type:"holiday"}},{}), L("Holiday","假日"));
+  document.getElementById("kStem").innerHTML =
+    box(ground+mk({d:"2025-03-04"},{a:-.2}), L("20% quieter","少 20%")) +
+    box(ground+mk({d:"2025-03-04"},{a:0}), L("usual","普通")) +
+    box(ground+mk({d:"2025-03-04"},{a:.2}), L("20% busier","多 20%"));
+  document.getElementById("kLeaf").innerHTML =
+    box(ground+mk({d:"2025-03-04"},{nLeaves:0}), L("dry","沒下雨")) +
+    box(ground+mk({d:"2025-03-04"},{nLeaves:1}), L("rain","有下雨")) +
+    box(ground+mk({d:"2025-03-04"},{nLeaves:2}), L("heavy rain","大雨"));
+  const ks = document.getElementById("kStar");
+  ks.innerHTML = [P1,(P1+P99)/2,P99].map(p=>
+    `<figure><svg viewBox="-12 -12 24 24"><g filter="url(#wob1)"><path d="${star(9,starRho(p))}" fill="var(--wkI)" stroke="var(--wkI)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>${L(p.toFixed(1)+"×", p.toFixed(1)+" 倍")}</figure>`).join("");
 })();
 
 // 月曆
 const byMonth = {};
 DATA.days.forEach(d=>{(byMonth[d.d.slice(0,7)] = byMonth[d.d.slice(0,7)] || []).push(d);});
 const wrap = document.getElementById("months");
-wrap.innerHTML = ""; selCell = null; document.getElementById("panel").innerHTML = `<span class="m">點一朵花看細節</span>`;
+wrap.innerHTML = ""; CELLS = []; const keep = selIdx; selIdx = -1; selCell = null;
 Object.entries(byMonth).forEach(([ym, ds])=>{
   const m = document.createElement("div"); m.className = "month";
-  m.innerHTML = `<h2>${+ym.slice(5)} 月</h2><div class="wd">${["一","二","三","四","五","六","日"].map(x=>`<span>${x}</span>`).join("")}</div>`;
+  m.innerHTML = `<h2>${L(MON_EN[+ym.slice(5)-1], +ym.slice(5)+" 月")}</h2><div class="wd">${(LANG==="zh"?["一","二","三","四","五","六","日"]:["M","T","W","T","F","S","S"]).map(x=>`<span>${x}</span>`).join("")}</div>`;
   let week = document.createElement("div"); week.className = "week";
   const first = (wdOf(ds[0])+6)%7;
   for (let i=0;i<first;i++) week.appendChild(document.createElement("div"));
   ds.forEach(d=>{
     if (week.children.length === 7){m.appendChild(week); week = document.createElement("div"); week.className = "week";}
     const cell = document.createElement("div"); cell.className = "cell";
-    cell.innerHTML = `<span class="n">${+d.d.slice(8)}</span><svg viewBox="-30 -48 60 75">${plant(d)}</svg>`;
-    cell.onclick = ()=>show(d, cell);
+    cell.tabIndex = 0; cell.setAttribute("role","button");
+    cell.innerHTML = `<span class="n">${+d.d.slice(8)}</span><svg viewBox="-28 -40 56 67" aria-hidden="true">${plant(d)}</svg>`;
+    const i = CELLS.length; CELLS.push([d, cell]); cell.style.setProperty("--i", i);
+    cell.setAttribute("aria-label", d.d);
+    cell.onclick = ()=>show(i);
+    cell.onkeydown = e=>{ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); show(i); } };
     week.appendChild(cell);
   });
   while (week.children.length < 7) week.appendChild(document.createElement("div"));
   m.appendChild(week); wrap.appendChild(m);
 });
-document.querySelectorAll(".toggle button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.core===CORE));
+document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===LANG));
+document.body.className = LANG;
+if (keep >= 0) show(keep, false);
+document.documentElement.lang = LANG === "zh" ? "zh-Hant" : "en";
+document.title = L("A Year in Bloom · Taipei Metro 2025", "每天一朵捷運花 · 台北捷運 2025");
 }
-document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{
-  CORE = b.dataset.core; try{history.replaceState(null, "", CORE==="dot" ? "#dot" : location.pathname+location.search);}catch(e){} render();});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  LANG = b.dataset.lang; try{history.replaceState(null, "", LANG==="zh" ? "#zh" : location.pathname+location.search);}catch(e){} render();});
 
-var selCell = null;
-function show(d, cell){
-  if (selCell) selCell.classList.remove("sel"); selCell = cell; cell.classList.add("sel");
-  const dt = new Date(d.d+"T00:00:00"), w = dt.getDay(), T = tot(d), off = isOff(d);
-  const a = Math.round(anomaly(d)*100);
-  const B = base[groupKey(d)], wan = x => (x/1e4).toFixed(1);
-  const stemLine = `<div class="m">莖：${GROUP_NAME(groupKey(d))}的中位數是 ${wan(B)} 萬，今天${a>=0?"多":"少"} ${Math.abs(a)}%（${wan(T)} ÷ ${wan(B)} − 1）${Math.abs(anomaly(d))>=.6?"，超過 60% 以最大傾斜表示":""}</div>`;
-  const lv = leaves(d);
-  const rain = d.r == null ? "" : `<div class="m">葉子：臺北測站雨量 ${d.r} 毫米${d.rh?`，最大時雨量 ${d.rh} 毫米`:""}，${lv===2?"達大雨標準，2 片":lv===1?"有下雨，1 片":"未滿 0.5 毫米，沒有葉子"}</div>`;
-  const pk = peak(d), pkK = d.v.indexOf(Math.max(...d.v));
-  const pkLine = d.pv != null
-    ? `<div class="m">星星：最忙的 ${d.ph} 點 ${wan(d.pv)} 萬 ÷ 6 點到半夜每小時平均 ${wan(d.pv/d.pk)} 萬 = ${pk.toFixed(2)} 倍（全年 ${P1.toFixed(2)} 最鈍，${P99.toFixed(2)} 最尖）</div>`
-    : d.pk != null
-    ? `<div class="m">尖峰集中度 ${pk.toFixed(2)}：最忙的 ${d.ph} 點那一小時是 6 點到半夜每小時平均的 ${pk.toFixed(2)} 倍</div>`
-    : `<div class="m">尖峰集中度 ${pk.toFixed(2)}：最忙的 ${LABELS[pkK]} 是全天平均的 ${pk.toFixed(2)} 倍</div>`;
-  const mx = Math.max(...d.v), col = `var(--${catOf(d)}I)`;
-  document.getElementById("panel").innerHTML =
-    `<div class="t">${dt.getMonth()+1} 月 ${dt.getDate()} 日（週${WD[w]}）${d.h?`　${d.h.name}`:""}</div>
-     <div class="m">全系統進站 ${wan(T)} 萬人次</div>${stemLine}${rain}${pkLine}
-     <div class="bars">${d.v.map((x,k)=>`<span>${LABELS[k]}</span><div class="bar" style="width:${(x/mx*100).toFixed(1)}%;background:${col}"></div><span>${(x/1e4).toFixed(1)} 萬</span>`).join("")}</div>`;
+
+var selCell = null, selIdx = -1, CELLS = [];
+const panel = document.getElementById("panel");
+function closePanel(){
+  if (selCell) selCell.classList.remove("sel"); selCell = null; selIdx = -1;
+  // 像便利貼一樣撕下來，動畫結束才藏起來
+  const done = ()=>{ panel.hidden = true; panel.classList.remove("tearing"); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+  panel.classList.remove("opening"); panel.classList.add("tearing");
+  setTimeout(done, 430);
 }
+// 面板裡的小莖：跟那朵花一樣的方向歪（右 = 比平常忙，左 = 比平常閒，差不多就直立）
+function stemIcon(a){
+  const t = Math.max(-1, Math.min(1, a/20)), x = (Math.abs(a) < 3 ? 0 : Math.sign(t)*(3.5 + Math.abs(t)*4)).toFixed(1);
+  return `<svg viewBox="-8 -10 16 20" width="16" height="20" aria-hidden="true" style="overflow:visible;vertical-align:-4px"><path d="M0,9 Q0,0 ${x},-6" fill="none" stroke="var(--stem)" stroke-width="2" stroke-linecap="round"/><circle cx="${x}" cy="-6" r="2.4" fill="var(--mut)"/></svg>`;
+}
+function show(i, focus=true){
+  i = Math.max(0, Math.min(CELLS.length-1, i));
+  const [d, cell] = CELLS[i];
+  if (selCell) selCell.classList.remove("sel"); selCell = cell; selIdx = i; cell.classList.add("sel");
+  if (focus) cell.focus({preventScroll:true});
+  const dt = new Date(d.d+"T00:00:00"), w = dt.getDay(), T = tot(d), B = base[groupKey(d)];
+  const a = Math.round(anomaly(d)*100), cat = catOf(d);
+  const M = x => L(`${(x/1e6).toFixed(2)}M`, `${Math.round(x/1e4)} 萬`);
+  const K = x => L(`${Math.round(x/1e3)}k`, `${(x/1e4).toFixed(1)} 萬`);
+  const date = L(`${DAY_EN[w]}, ${MON_EN[dt.getMonth()].slice(0,3)} ${dt.getDate()}`, `${dt.getMonth()+1} 月 ${dt.getDate()} 日 星期${WD[w]}`);
+  const chip = {wk:L("Workday","上班日"), we:L("Weekend","週末"), nh:L("Holiday","國定假日")}[cat];
+  const g = GROUP_NAME(groupKey(d));
+  const stem = Math.abs(a) < 3
+    ? L(`About the same as ${g}`, `跟${g}差不多`)
+    : L(`${Math.abs(a)}% ${a>0?"busier":"quieter"} than ${g}`, `比${g}${a>0?"多":"少"} ${Math.abs(a)}%`);
+  const lv = leaves(d);
+  const rain = d.r == null ? "" : lv===0
+    ? L(`No rain <span class="s">(${d.r} mm)</span>`, `沒下雨 <span class="s">（${d.r} 毫米）</span>`)
+    : L(`${lv===2?"Heavy rain":"Rain"}, ${d.r} mm`, `${lv===2?"大雨":"有下雨"}，${d.r} 毫米`);
+  const pk = peak(d);
+  const star = d.pv == null ? "" : L(
+    `Busiest at ${hourName(d.ph)}: ${K(d.pv)} riders, <span class="pk">${pk.toFixed(1)}×</span> an average hour`,
+    `最忙是${hourName(d.ph)}，${K(d.pv)}人，是平常一小時的 <span class="pk">${pk.toFixed(1)} 倍</span>`);
+  const mx = Math.max(...d.v);
+  panel.innerHTML = `
+    <div class="ph"><div class="t hand" style="font-size:20px">${date}${d.h&&d.h.type==="holiday"?` · ${holName(d.h)}`:d.h?` · ${holName(d.h)}`:""}</div>
+      <span class="chip" style="color:var(--${cat}I);border-color:var(--${cat}I);background:var(--${cat}F)">${chip}</span>
+      <button class="ib" id="pPrev" aria-label="${L("Previous day","前一天")}">‹</button><button class="ib" id="pNext" aria-label="${L("Next day","後一天")}">›</button><button class="ib" id="pClose" aria-label="${L("Close","關閉")}">×</button></div>
+    <div class="big">${M(T)}<small>${L("riders","人次")}</small></div>
+    <ul class="facts">
+      <li><span class="ic">${stemIcon(a)}</span><span>${stem} <span class="s">${L(`(usually ${M(B)})`,`（平常約 ${M(B)}）`)}</span></span></li>
+      ${rain?`<li><span class="ic">☂</span><span>${rain}</span></li>`:""}
+      ${star&&CORE==="star"?`<li><span class="ic">✱</span><span>${star}</span></li>`:star?`<li><span class="ic">●</span><span>${star}</span></li>`:""}
+    </ul>
+    <div class="bt">${L("Riders by time of day","各時段人次")}</div>
+    <div class="bars">${d.v.map((x,k)=>`<span>${LABELS[k]}</span><div class="bar" style="--k:${k};width:${(x/mx*100).toFixed(1)}%;background:var(--${cat}${x===mx?"I":"F"});${x===mx?"":`box-shadow:inset 0 0 0 1px var(--${cat}I)`}"></div><span${x===mx?' class="pk"':""}>${K(x)}</span>`).join("")}</div>
+    <div class="keys">${L("← → to move between days · Esc to close","← → 換一天 · Esc 關閉")}</div>`;
+  if (panel.hidden || panel.classList.contains("tearing")){ panel.classList.remove("opening","tearing"); void panel.offsetWidth; panel.classList.add("opening"); }
+  panel.hidden = false;
+  document.getElementById("pPrev").onclick = ()=>show(selIdx-1);
+  document.getElementById("pNext").onclick = ()=>show(selIdx+1);
+  document.getElementById("pClose").onclick = closePanel;
+}
+document.getElementById("moreBtn").onclick = ()=>{ const lg = document.getElementById("legend"), o = lg.classList.toggle("open"); document.getElementById("moreBtn").setAttribute("aria-expanded", o); };
+// 點面板以外的地方也能關掉（點別朵花則是換一天，點語言按鈕不關）
+document.addEventListener("click", e=>{
+  if (panel.hidden || panel.classList.contains("tearing")) return;
+  if (e.target.closest("#panel, .cell, .lang")) return;
+  closePanel();
+});
+addEventListener("keydown", e=>{
+  if (panel.hidden) return;
+  if (e.key==="Escape") closePanel();
+  else if (e.key==="ArrowRight") { e.preventDefault(); show(selIdx+1); }
+  else if (e.key==="ArrowLeft") { e.preventDefault(); show(selIdx-1); }
+});
 
 if (!DATA.hasRain){
-  document.getElementById("leafLeg").textContent = "葉子 = 雨量（尚未載入雨量資料）";
-  document.getElementById("rainMethod").hidden = true;
+  document.getElementById("rainMethod").hidden = document.getElementById("rainMethodZh").hidden = true;
 }
-render();
-addEventListener("hashchange", ()=>{const c = location.hash === "#dot" ? "dot" : "star"; if (c !== CORE){CORE = c; render();}});
+{ const mo = document.getElementById("months"); mo.classList.add("intro"); render(); setTimeout(()=>mo.classList.remove("intro"), 3000); }
+
 if (DATA.sample){
   document.getElementById("sampleBadge").hidden = false;
-  document.getElementById("sub").textContent += " 目前是捏造的示意資料，只用來展示版面與算法，不代表真實運量或雨量。";
 }
 </script>
 </body>
